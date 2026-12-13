@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bankdaten waehrung="Galactic Credits">
+  <konto>
+    <besitzer>Chewbacca</besitzer>
+    <guthaben>1000</guthaben>
+  </konto>
+  <konto>
+    <besitzer>Han Solo</besitzer>
+    <guthaben>250</guthaben>
+  </konto>
+</bankdaten>

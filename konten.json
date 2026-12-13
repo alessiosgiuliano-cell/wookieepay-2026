@@ -1,0 +1,7 @@
+{
+  "waehrung": "Galactic Credits",
+  "konten": [
+    { "besitzer": "Chewbacca", "guthaben": 1000 },
+    { "besitzer": "Han Solo", "guthaben": 250 }
+  ]
+}
