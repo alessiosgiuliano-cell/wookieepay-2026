@@ -26,7 +26,7 @@ jobs:
         run: node ./node_modules/typescript/bin/tsc --noEmit
 
       - name: Unit-Tests
-        run: npm test
+        run: node ./node_modules/vitest/vitest.mjs run
 
       - name: Semgrep Security-Scan
         uses: returntocorp/semgrep-action@v1
