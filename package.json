@@ -1,21 +1,11 @@
 {
   "name": "wookiepay-mini",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest run"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
-<<<<<<< HEAD
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
-=======
-    "typescript": "^7.0.2"
->>>>>>> 38a1dcfc2eceff50d8bc35c91d28458559e19aff
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
   }
 }
