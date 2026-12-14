@@ -1,0 +1,34 @@
+name: WookieePay DevSecOps Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  security-und-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Code herunterladen
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Pakete installieren
+        run: npm install
+
+      - name: TypeScript-Check
+        run: npx tsc --noEmit
+
+      - name: Unit-Tests
+        run: npm test
+
+      - name: Semgrep Security-Scan
+        uses: returntocorp/semgrep-action@v1
+        with:
+          config: p/typescript
