@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 {"compilerOptions":{"target":"ES2022","module":"ESNext","moduleResolution":"bundler","strict":true,"esModuleInterop":true,"skipLibCheck":true,"verbatimModuleSyntax":false}}
+=======
+{"compilerOptions":{"target":"ES2022","module":"ESNext","moduleResolution":"bundler","strict":true,"esModuleInterop":true,"skipLibCheck":true,"verbatimModuleSyntax":false}}
+>>>>>>> 38a1dcfc2eceff50d8bc35c91d28458559e19aff

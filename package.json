@@ -11,7 +11,11 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+<<<<<<< HEAD
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+=======
+    "typescript": "^7.0.2"
+>>>>>>> 38a1dcfc2eceff50d8bc35c91d28458559e19aff
   }
 }
