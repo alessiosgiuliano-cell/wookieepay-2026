@@ -1,32 +1,35 @@
-import { describe, it, expect } from 'vitest';
-import { Konto, ueberweisen } from './bank';
+import { describe, it, expect } from "vitest";
+import { WookieeBank } from "./bank";
 
-describe('WookieePay Bank-Logik', () => {
-  it('überweist Credits erfolgreich bei ausreichendem Guthaben', () => {
-    const han: Konto = { besitzer: 'Han Solo', guthaben: 100 };
-    const chewie: Konto = { besitzer: 'Chewbacca', guthaben: 50 };
+describe("WookieeBank Überweisungen", () => {
+  it("führt eine gültige Überweisung korrekt durch", () => {
+    const bank = new WookieeBank();
+    bank.createAccount("ACC-1", "Chewbacca", 1000);
+    bank.createAccount("ACC-2", "Han Solo", 500);
 
-    const nachricht = ueberweisen(han, chewie, 40);
+    bank.transfer("ACC-1", "ACC-2", 300);
 
-    expect(han.guthaben).toBe(60);
-    expect(chewie.guthaben).toBe(90);
-    expect(nachricht).toContain('Erfolg');
+    expect(bank.getBalance("ACC-1")).toBe(700);
+    expect(bank.getBalance("ACC-2")).toBe(800);
   });
 
-  it('lehnt eine Überweisung ab, wenn das Guthaben nicht reicht', () => {
-    const han: Konto = { besitzer: 'Han Solo', guthaben: 20 };
-    const chewie: Konto = { besitzer: 'Chewbacca', guthaben: 50 };
+  it("verhindert Überweisungen bei zu geringem Guthaben", () => {
+    const bank = new WookieeBank();
+    bank.createAccount("ACC-1", "Chewbacca", 100);
+    bank.createAccount("ACC-2", "Han Solo", 500);
 
-    const nachricht = ueberweisen(han, chewie, 100);
-
-    expect(han.guthaben).toBe(20);
-    expect(nachricht).toContain('Nicht genug Credits');
+    expect(() => bank.transfer("ACC-1", "ACC-2", 250)).toThrow(
+      "Nicht genügend Guthaben für diese Überweisung."
+    );
   });
 
-  it('wirft einen Fehler bei einem Betrag von 0 oder weniger', () => {
-    const han: Konto = { besitzer: 'Han Solo', guthaben: 100 };
-    const chewie: Konto = { besitzer: 'Chewbacca', guthaben: 50 };
+  it("verhindert negative Überweisungsbeträge", () => {
+    const bank = new WookieeBank();
+    bank.createAccount("ACC-1", "Chewbacca", 1000);
+    bank.createAccount("ACC-2", "Han Solo", 500);
 
-    expect(() => ueberweisen(han, chewie, -10)).toThrow('Betrag muss größer als 0 sein!');
+    expect(() => bank.transfer("ACC-1", "ACC-2", -50)).toThrow(
+      "Überweisungsbetrag muss positiv sein."
+    );
   });
 });
